@@ -1,0 +1,9 @@
+{
+  "name": "printOrder",
+  "version": "1.0.0",
+  "description": "订单打印 - 格式化订单并发送到打印机",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

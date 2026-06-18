@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="cart-list" wx:if="{{cartList.length > 0}}">
+    <view class="cart-header">
+      <text class="cart-title">购物车</text>
+      <text class="clear-btn" bindtap="onClear">清空</text>
+    </view>
+
+    <view class="cart-items">
+      <view class="cart-item" wx:for="{{cartList}}" wx:for-item="item" wx:key="_id">
+        <image class="item-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-price">¥{{item.price}}</text>
+        </view>
+        <view class="item-actions">
+          <view class="qty-btn" bindtap="onMinus" data-id="{{item._id}}">-</view>
+          <text class="qty-num">{{item.count}}</text>
+          <view class="qty-btn primary" bindtap="onPlus" data-id="{{item._id}}">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <image class="empty-icon" src="/images/empty-cart.png" mode="aspectFit" />
+    <text class="empty-text">购物车是空的</text>
+    <text class="empty-sub">快去菜单页选几道美食吧</text>
+  </view>
+
+  <view class="footer {{cartList.length > 0 ? '' : 'hide'}}">
+    <view class="footer-left">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <button class="submit-btn" bindtap="onSubmit">去结算</button>
+  </view>
+</view>

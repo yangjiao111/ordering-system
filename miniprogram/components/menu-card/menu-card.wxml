@@ -1,0 +1,17 @@
+<view class="menu-card">
+  <image class="dish-img" src="{{dish.image || '/images/default-dish.png'}}" mode="aspectFill" />
+  <view class="dish-info">
+    <text class="dish-name">{{dish.name}}</text>
+    <text class="dish-desc" wx:if="{{dish.description}}">{{dish.description}}</text>
+    <text class="dish-price">¥{{dish.price}}</text>
+  </view>
+  <view class="dish-actions">
+    <view class="action-btn minus" wx:if="{{dishCount > 0}}" bindtap="onMinus">
+      <text>-</text>
+    </view>
+    <text class="count" wx:if="{{dishCount > 0}}">{{dishCount}}</text>
+    <view class="action-btn plus" bindtap="onAdd">
+      <text>+</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="banner">
+    <image src="/images/banner.jpg" mode="aspectFill" class="banner-img" />
+    <view class="banner-text">
+      <text class="banner-title">今日推荐</text>
+      <text class="banner-subtitle">精选美味，即刻下单</text>
+    </view>
+  </view>
+
+  <view class="category-bar">
+    <scroll-view scroll-x class="category-scroll" show-scrollbar="{{false}}">
+      <view
+        class="category-item {{currentCategory === '' ? 'active' : ''}}"
+        data-category=""
+        bindtap="switchCategory"
+      >全部</view>
+      <view
+        class="category-item {{currentCategory === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="switchCategory"
+        wx:for="{{categories}}"
+        wx:key="index"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="menu-list">
+    <block wx:for="{{menuList}}" wx:key="_id">
+      <menu-card
+        dish="{{item}}"
+        bind:add="onAddToCart"
+        bind:remove="onRemoveFromCart"
+      />
+    </block>
+    <view class="empty-hint" wx:if="{{menuList.length === 0}}">
+      <text>暂无菜品</text>
+    </view>
+  </view>
+
+  <cart-bar
+    count="{{cartCount}}"
+    price="{{cartPrice}}"
+    bind:viewcart="onViewCart"
+
+  />
+</view>

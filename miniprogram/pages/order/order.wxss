@@ -1,0 +1,259 @@
+/* ====== 统计摘要栏 ====== */
+.summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8f65 100%);
+  padding: 28rpx 20rpx;
+  margin: 0 0 16rpx;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.summary-value {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.summary-price {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.summary-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ====== 订单列表 ====== */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.order-list {
+  padding: 0 24rpx 24rpx;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ====== 订单头部 ====== */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 28rpx 28rpx 16rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.order-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.order-id {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+.order-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.order-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.order-status.pending {
+  background: #fff8e1;
+  color: #f5a623;
+}
+
+.order-status.preparing {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+.order-status.completed {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.order-status.cancelled {
+  background: #fbe9e7;
+  color: #e53935;
+}
+
+/* 总价格 -- 卡片最主要的信息 */
+.order-total-price {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ff6b35;
+  letter-spacing: 1rpx;
+}
+
+/* ====== 订单商品明细 ====== */
+.order-items {
+  padding: 16rpx 28rpx;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item-img {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.order-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.order-item-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-item-qty {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.order-item-price-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.order-item-unit {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-item-subtotal {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+/* ====== 订单底部 ====== */
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 28rpx 20rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+.order-footer-label {
+  font-size: 22rpx;
+  color: #ccc;
+}
+
+.order-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.order-detail-btn {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  background: #f5f5f5;
+  border-radius: 24rpx;
+  padding: 12rpx 24rpx;
+  transition: opacity 0.15s;
+}
+
+.order-detail-btn:active {
+  opacity: 0.6;
+}
+
+.order-detail-icon {
+  font-size: 24rpx;
+}
+
+.order-detail-text {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* ====== 空状态 ====== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.empty-sub {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+}

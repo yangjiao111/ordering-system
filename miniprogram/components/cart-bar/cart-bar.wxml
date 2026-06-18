@@ -1,0 +1,13 @@
+<view class="cart-bar {{count > 0 ? 'active' : ''}}" bindtap="onViewCart">
+  <view class="cart-icon-wrap">
+    <image class="cart-icon" src="/images/cart-icon.png" mode="aspectFit" />
+    <view class="badge" wx:if="{{count > 0}}">{{count}}</view>
+  </view>
+  <view class="cart-info">
+    <text class="cart-price" wx:if="{{count > 0}}">¥{{price}}</text>
+    <text class="cart-placeholder" wx:else>购物车是空的</text>
+  </view>
+  <view class="cart-action {{count > 0 ? 'can-order' : ''}}">
+    <text>{{count > 0 ? '去下单' : '选菜'}}</text>
+  </view>
+</view>
